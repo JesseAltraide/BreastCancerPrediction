@@ -1,0 +1,6 @@
+Name: [Your Name]
+Matric Number: [Your Matric Number]
+Machine Learning Algorithm Used: Logistic Regression
+Model persistence method used: Joblib
+Live URL: [URL of your hosted application, e.g., on Render.com]
+GitHub repository link: [Your GitHub Repo Link]

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breast Cancer Prediction System</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="background-animation"></div>
+
+    <div class="main-container">
+      <header>
+        <h1>Breast Cancer <span class="highlight">Prediction</span></h1>
+        <p>Advanced AI-driven analysis for early detection</p>
+      </header>
+
+      <main class="card glass-effect">
+        <form action="{{ url_for('predict') }}" method="POST">
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="radius_mean">Radius Mean</label>
+              <input
+                type="number"
+                step="any"
+                id="radius_mean"
+                name="radius_mean"
+                placeholder="e.g. 17.99"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="texture_mean">Texture Mean</label>
+              <input
+                type="number"
+                step="any"
+                id="texture_mean"
+                name="texture_mean"
+                placeholder="e.g. 10.38"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="perimeter_mean">Perimeter Mean</label>
+              <input
+                type="number"
+                step="any"
+                id="perimeter_mean"
+                name="perimeter_mean"
+                placeholder="e.g. 122.8"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="area_mean">Area Mean</label>
+              <input
+                type="number"
+                step="any"
+                id="area_mean"
+                name="area_mean"
+                placeholder="e.g. 1001.0"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="smoothness_mean">Smoothness Mean</label>
+              <input
+                type="number"
+                step="any"
+                id="smoothness_mean"
+                name="smoothness_mean"
+                placeholder="e.g. 0.118"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="cta-button">Analyze Tumor</button>
+            <button type="reset" class="reset-button">Clear</button>
+          </div>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result-section" id="result-section">
+          <div class="result-card {{ prediction_class }}">
+            <h2>Result: {{ prediction_text }}</h2>
+            <p>
+              {% if prediction_class == 'benign' %} The tumor features suggest a
+              minimal risk level. However, always consult a specialist. {% else
+              %} The tumor features suggest a high risk level. Immediate medical
+              consultation is recommended. {% endif %}
+            </p>
+          </div>
+        </div>
+        {% endif %} {% if error %}
+        <div class="error-message">{{ error }}</div>
+        {% endif %}
+      </main>
+
+      <footer>
+        <p>Developed for Educational Purposes Only. Not a medical device.</p>
+      </footer>
+    </div>
+
+    {% if scroll_to_result %}
+    <script>
+      document
+        .getElementById("result-section")
+        .scrollIntoView({ behavior: "smooth" });
+    </script>
+    {% endif %}
+  </body>
+</html>
