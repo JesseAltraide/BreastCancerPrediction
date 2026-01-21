@@ -1,6 +1,6 @@
-Name: [Your Name]
-Matric Number: [Your Matric Number]
+Name: Adeola Daniel
+Matric Number: 22CG031809
 Machine Learning Algorithm Used: Logistic Regression
 Model persistence method used: Joblib
-Live URL: [URL of your hosted application, e.g., on Render.com]
-GitHub repository link: [Your GitHub Repo Link]
+Live URL: https://breastcancer-project-adeola-daniel.onrender.com/
+GitHub repository link: https://github.com/Daniel-20051/BreastCancer_Project_ADEOLA-DANIEL_22CG031809.git
